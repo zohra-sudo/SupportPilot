@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16
+    container_name: supportpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: supportpilot
+      POSTGRES_USER: supportpilot
+      POSTGRES_PASSWORD: supportpilot
+    ports:
+      - "5432:5432"            # utile pour IntelliJ / DBeaver ; peut être retiré
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportpilot -d supportpilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        JAVA_VERSION: 17        # même version que le pom.xml
+    container_name: supportpilot-backend
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/supportpilot
+      DB_USER: supportpilot
+      DB_PASSWORD: supportpilot
+      JWT_SECRET: supportpilot-docker-secret-key-change-me-0123456789abcdef
+      CORS_ORIGINS: http://localhost:4200,http://localhost
+      TZ: Africa/Casablanca      # adapte ton fuseau horaire
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: supportpilot-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  pgdata:

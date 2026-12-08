@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: supportpilot-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/supportpilot}
+    username: ${DB_USER:supportpilot}
+    password: ${DB_PASSWORD:supportpilot}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:supportpilot-dev-secret-key-change-me-in-production-0123456789}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200,http://localhost}
+
+logging:
+  level:
+    com.ensat.backend: DEBUG

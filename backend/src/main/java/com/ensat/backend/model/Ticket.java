@@ -54,12 +54,12 @@ public class Ticket {
     private LocalDateTime updatedAt;
 
     @Column(name = "due_at")
-    private LocalDateTime dueAt;
+    private LocalDateTime dueAt; //la date limite a laquelle la demande dit etre traiter
 
-    @Column(name = "resolved_at")
+    @Column(name = "resolved_at") //le moment où le ticket a été résolu.
     private LocalDateTime resolvedAt;
 
-    private Integer rating;
+    private Integer rating; //note given by the client
 
     @Column(name = "rating_comment", length = 1000)
     private String ratingComment;
